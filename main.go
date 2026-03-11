@@ -11,6 +11,10 @@ func main() {
 		fmt.Fprintf(w, "Hello! You've requested: %s\n", r.URL.Path)
 	})
 
+	http.HandleFunc("/hey", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintf(w, "hey %s\n", r.URL.Path)
+	})
+
 	// 2. Start the server
 	fmt.Println("Server starting on :8080...")
 	err := http.ListenAndServe(":8080", nil)
